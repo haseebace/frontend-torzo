@@ -90,8 +90,8 @@ body {
   --color-success-foreground: #008a1f;
   --color-warning-foreground: #ca8a04;
   --destructive: #d93c15;
-  --font-primary: "SF Pro Rounded", -apple-system, BlinkMacSystemFont, ui-rounded, system-ui, sans-serif;
-  --font-secondary: var(--font-primary);
+  --font-primary: var(--font-plus-jakarta-sans);
+  --font-secondary: var(--font-plus-jakarta-sans);
 
   --light-0: #ffffff;
   --light-50: #fafafa;

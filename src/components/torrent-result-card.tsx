@@ -44,7 +44,7 @@ const seederBadgeClassName =
   "border-0 bg-bg-seeder px-4 py-2 text-xs font-bold normal-case text-seeder-text";
 const badgeCellClassName = "w-full min-w-0 justify-center";
 const metaBadgeGridClassName =
-  "hidden w-fit max-w-full gap-2 md:grid md:grid-cols-[8rem_5.5rem_4.75rem_4.75rem]";
+  "hidden w-fit max-w-full gap-2 md:grid md:grid-cols-[max-content_5.5rem_4.75rem_4.75rem]";
 const mobileStatsGridClassName =
   "grid w-full grid-cols-3 gap-2 md:hidden";
 
@@ -186,7 +186,7 @@ export function TorrentResultCard({
               state="sucessful"
               size="sm"
               desktopSize="lg"
-              className={cn(badgeCellClassName, "truncate")}
+              className="w-fit justify-self-start"
               title={providerLabel}
             >
               {providerLabel}
