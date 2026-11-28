@@ -276,3 +276,26 @@ body {
     corner-shape: unset !important;
   }
 }
+
+/* Figma badge component (node 125:21) */
+:root {
+  --font-badge: var(--font-primary);
+  --badge-padding-sm: 6px;
+  --badge-padding-md: 8px;
+  --badge-padding-lg: 10px;
+  --badge-background-black: rgba(245, 133, 10, 0.12);
+  --badge-foreground-black: #f5850a;
+  --badge-shadow-black: 0 2px 4px rgba(245, 133, 10, 0.1);
+  --badge-background-danger: rgba(242, 79, 103, 0.12);
+  --badge-foreground-danger: #f24f67;
+  --badge-shadow-danger: 0 2px 4px rgba(242, 79, 103, 0.15);
+  --badge-background-warning: rgba(217, 70, 239, 0.12);
+  --badge-foreground-warning: #d946ef;
+  --badge-shadow-warning: 0 2px 4px rgba(217, 70, 239, 0.14);
+  --badge-background-successful: rgba(30, 136, 255, 0.12);
+  --badge-foreground-successful: #1e88ff;
+  --badge-shadow-successful: 0 2px 4px rgba(30, 136, 255, 0.15);
+  --badge-background-green: rgba(0, 201, 80, 0.12);
+  --badge-foreground-green: #00c950;
+  --badge-shadow-green: 0 2px 4px rgba(0, 201, 80, 0.15);
+}

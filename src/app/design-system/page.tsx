@@ -7,6 +7,7 @@ import {
   ChevronRight,
   CircleHelp,
   Download,
+  Eye,
   Film,
   Info,
   Moon,
@@ -303,6 +304,31 @@ export default function DesignSystemPage() {
                 <Badge variant="outline" icon={Play}>Series</Badge>
                 <Badge variant="default" icon={Zap}>4K</Badge>
                 <Badge variant="destructive" icon={AlertCircle}>Unavailable</Badge>
+              </div>
+              <div className="mt-8 border-t border-border-subtle pt-8">
+                <p className="mb-4 text-sm font-bold text-text-primary">
+                  Figma states and sizes
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                  {([
+                    { state: "black", label: "Visited", icon: Eye },
+                    { state: "Danger", label: "Leechers", icon: AlertCircle },
+                    { state: "Warning", label: "File Size", icon: Info },
+                    { state: "sucessful", label: "Provider", icon: CircleHelp },
+                    { state: "green", label: "Seeder", icon: Check },
+                  ] as const).map(({ state, label, icon }) => (
+                    <div key={state} className="flex flex-col gap-3 rounded-2xl bg-bg-canvas p-4">
+                      <p className="font-mono text-[10px] uppercase tracking-widest text-text-muted">
+                        state=&quot;{state}&quot;
+                      </p>
+                      {(["sm", "md", "lg"] as const).map((size) => (
+                        <Badge key={size} state={state} size={size} icon={icon}>
+                          {label}
+                        </Badge>
+                      ))}
+                    </div>
+                  ))}
+                </div>
               </div>
             </CardContent>
           </Card>

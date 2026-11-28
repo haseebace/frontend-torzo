@@ -40,17 +40,11 @@ type TorrentResultCardProps = {
   mediaType?: "movie" | "tv";
 };
 
-const metaBadgeClassName =
-  "border-0 bg-bg-secondary-badge px-4 py-2 text-xs font-bold normal-case text-primary-text";
-const visitedBadgeClassName =
-  "border-0 bg-bg-primary-badge px-4 py-2 text-xs font-bold normal-case text-on-primary";
 const seederBadgeClassName =
   "border-0 bg-bg-seeder px-4 py-2 text-xs font-bold normal-case text-seeder-text";
-const leecherBadgeClassName =
-  "border-0 bg-bg-leecher px-4 py-2 text-xs font-bold normal-case text-leecher-text";
 const badgeCellClassName = "w-full min-w-0 justify-center";
 const metaBadgeGridClassName =
-  "hidden w-fit max-w-full gap-2 md:grid md:grid-cols-[5.25rem_8rem_5.5rem_4.75rem_4.75rem]";
+  "hidden w-fit max-w-full gap-2 md:grid md:grid-cols-[max-content_5.5rem_4.75rem_4.75rem]";
 const mobileStatsGridClassName =
   "grid w-full grid-cols-3 gap-2 md:hidden";
 
@@ -116,10 +110,6 @@ export function TorrentResultCard({
     router.prefetch(detailHref);
   }, [router, detailHref]);
 
-  const categoryLabel =
-    result.category?.trim().toLowerCase() === "tv"
-      ? "TV Series"
-      : result.category?.trim();
   const providerLabel = formatProviderLabel(provider);
 
   const usesLayeredMagnetic = magneticOverlay && !isStacked;
@@ -164,7 +154,7 @@ export function TorrentResultCard({
           {(showVisited || isCachedOnTorbox) && (
             <div className="flex flex-wrap items-center gap-2">
               {showVisited && (
-                <Badge className={visitedBadgeClassName}>Visited</Badge>
+                <Badge state="black" size="sm" desktopSize="lg">Visited</Badge>
               )}
               {isCachedOnTorbox && (
                 <Badge className={seederBadgeClassName}>
@@ -181,37 +171,33 @@ export function TorrentResultCard({
             className={mobileStatsGridClassName}
             aria-label="Size, seeders, and leechers"
           >
-            <Badge className={cn(metaBadgeClassName, badgeCellClassName)}>
+            <Badge state="Warning" size="sm" desktopSize="lg" className={badgeCellClassName}>
               {formatRawSize(result.size_bytes)}
             </Badge>
-            <Badge className={cn(seederBadgeClassName, badgeCellClassName)}>
+            <Badge state="green" size="sm" desktopSize="lg" className={badgeCellClassName}>
               {formatCount(result.seeders)}
             </Badge>
-            <Badge className={cn(leecherBadgeClassName, badgeCellClassName)}>
+            <Badge state="Danger" size="sm" desktopSize="lg" className={badgeCellClassName}>
               {formatCount(result.leechers)}
             </Badge>
           </div>
           <div className={metaBadgeGridClassName}>
-            {categoryLabel ? (
-              <Badge className={cn(metaBadgeClassName, badgeCellClassName)}>
-                {categoryLabel}
-              </Badge>
-            ) : (
-              <span aria-hidden="true" className="min-w-0" />
-            )}
             <Badge
-              className={cn(metaBadgeClassName, badgeCellClassName, "truncate")}
+              state="sucessful"
+              size="sm"
+              desktopSize="lg"
+              className="w-fit justify-self-start"
               title={providerLabel}
             >
               {providerLabel}
             </Badge>
-            <Badge className={cn(metaBadgeClassName, badgeCellClassName)}>
+            <Badge state="Warning" size="sm" desktopSize="lg" className={badgeCellClassName}>
               {formatRawSize(result.size_bytes)}
             </Badge>
-            <Badge className={cn(seederBadgeClassName, badgeCellClassName)}>
+            <Badge state="green" size="sm" desktopSize="lg" className={badgeCellClassName}>
               {formatCount(result.seeders)}
             </Badge>
-            <Badge className={cn(leecherBadgeClassName, badgeCellClassName)}>
+            <Badge state="Danger" size="sm" desktopSize="lg" className={badgeCellClassName}>
               {formatCount(result.leechers)}
             </Badge>
           </div>

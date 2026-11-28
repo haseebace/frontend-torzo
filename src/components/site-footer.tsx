@@ -54,7 +54,7 @@ function FooterLink({ href, label, index }: { href: string; label: string; index
 
 export function SiteFooter() {
   return (
-    <footer className="flex items-center justify-center border-t border-border-subtle bg-bg-canvas p-4 md:h-[92px] md:min-h-[92px] md:border-light-200 md:bg-bg-surface md:px-[60px] md:py-0">
+    <footer className="flex items-center justify-center border-t border-border-subtle bg-transparent p-4 md:h-[92px] md:min-h-[92px] md:border-light-200 md:bg-transparent md:px-[60px] md:py-0">
       <MagneticHoverList
         className="flex flex-wrap items-center justify-center gap-4 text-center text-xs font-normal leading-normal text-primary-text md:gap-1 md:text-sm md:font-medium md:leading-6 md:text-text-muted"
         pillClassName="rounded-lg border-[1.5px] border-border-subtle bg-bg-surface md:rounded-xl md:border md:border-light-200 md:bg-bg-canvas"

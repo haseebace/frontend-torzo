@@ -17,7 +17,7 @@ export function SiteNavbar() {
 
   return (
     <>
-      <header className="relative z-[110] flex w-full items-center border-b border-border-subtle bg-bg-canvas px-4 py-2 md:border-light-200 md:bg-bg-surface md:px-[60px] md:py-2">
+      <header className="relative z-[110] flex w-full items-center border-b border-border-subtle bg-transparent px-4 py-2 md:border-light-200 md:bg-transparent md:px-[60px] md:py-2">
         <nav className="relative flex w-full items-center justify-between">
           <Link
             href="/"

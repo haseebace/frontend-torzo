@@ -546,22 +546,19 @@ export default async function DetailPage({ searchParams }: DetailPageProps) {
                 </Badge>
                 <div className="flex flex-wrap gap-2">
                 {sourceLink.source_url ? (
-                  <Badge
-                    asChild
-                    className="border-0 bg-bg-secondary-badge px-4 py-2 text-xs font-semibold text-primary-text underline md:font-bold"
-                  >
-                    <Link href={sourceLink.source_url} target="_blank" rel="noreferrer">
+                  <Badge state="sucessful" size="sm" desktopSize="lg">
+                    <Link className="underline" href={sourceLink.source_url} target="_blank" rel="noreferrer">
                       {formatProviderLinkLabel(sourceLink.provider)}
                     </Link>
                   </Badge>
                 ) : null}
-                <Badge className="border-0 bg-bg-secondary-badge px-4 py-2 text-xs font-semibold normal-case text-primary-text md:font-bold">
+                <Badge state="Warning" size="sm" desktopSize="lg">
                   {torrent.sizeHuman || "Unknown"}
                 </Badge>
-                <Badge className="border-0 bg-bg-seeder px-4 py-2 text-xs font-semibold normal-case text-seeder-text md:font-bold">
+                <Badge state="green" size="sm" desktopSize="lg">
                   {formatNumber(torrent.seeders)}
                 </Badge>
-                <Badge className="border-0 bg-bg-leecher px-4 py-2 text-xs font-semibold normal-case text-leecher-text md:font-bold">
+                <Badge state="Danger" size="sm" desktopSize="lg">
                   {formatNumber(torrent.leechers)}
                 </Badge>
                 </div>

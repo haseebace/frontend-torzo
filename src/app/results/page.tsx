@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import { gunzipSync } from "node:zlib";
 import { SiteNavbar } from "@/components/site-navbar";
 import { SearchForm } from "@/components/search-form";
-import { SortSelect } from "./sort-select";
+import { ResultsSortSelector } from "@/components/results-sort-selector";
 import type { TorrentResult } from "@/components/torrent-result-card";
 import { TorrentResultsList } from "@/components/torrent-results-list";
 import {
@@ -429,7 +429,7 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
             </h2>
           </div>
           <div className="flex shrink-0 items-center justify-end">
-            <SortSelect defaultValue={sort} />
+            <ResultsSortSelector defaultValue={sort} />
           </div>
         </div>
 
