@@ -15,12 +15,12 @@ const menuVariants = {
   closed: {
     opacity: 0,
     scaleY: 0.92,
-    transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] as const },
   },
   open: {
     opacity: 1,
     scaleY: 1,
-    transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] },
+    transition: { duration: 0.18, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
 
