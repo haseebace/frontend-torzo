@@ -52,7 +52,7 @@ export function TorrentFileList({ files }: { files: TorrentFile[] }) {
                 {file.name}
               </p>
             </div>
-            <Badge className="bg-bg-primary-badge px-2 py-1 text-[10px] font-bold text-on-primary md:px-4 md:py-2 md:text-xs md:font-semibold">
+            <Badge state="Warning" size="sm" desktopSize="lg">
               {fileSize}
             </Badge>
           </div>
